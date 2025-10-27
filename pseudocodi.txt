@@ -1,0 +1,41 @@
+ALGORITHM VideogameScore
+
+CONSTANTS
+	max_num <- 1000
+	min_num <- 100
+	min_score <- 2500
+	MSG_INPUT <- "Enter your current score: "
+	MSG_OK <- "Score is valid. "
+	MSG_KO <- "No attempts remaining. You lost!"
+	MSG_ERROR <- "Score is not valid. Try again!"	
+VARIABLES
+	num, attempts, count, score: INTEGER
+	isValid: BOOLEAN
+BEGIN
+	score <- 0
+	attempts <- 3
+	num <- 0
+	isValid <- false
+	FOR attempts FROM 3 TO 0 DO
+		WHILE count < 6 DO
+			WRITE MSG_INPUT
+			READ num
+			IF (num < min_num) OR (num > max_num) THEN
+				WRITE MSG_ERROR
+				attempts <- attempts -1
+			ELSE	
+				score <- score + num
+				count <- count + 1
+			ENDIF
+		ENDWHILE		
+		IF score > min_score THEN 
+			isValid <- true
+			attempts <- 4
+		ENDIF	
+	ENDFOR
+	IF isValid THEN
+		WRITE MSG_OK
+	ELSE
+		MSG_KO
+	ENDIF	
+END
